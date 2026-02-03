@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ulasan | For Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+            height: 80px;
+        }
+
+        body.dark nav {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom-color: #1e293b;
+        }
+
+        nav .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #0047ff;
+        }
+
+        .logo span {
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #64748b;
+            transition: color 0.3s;
+        }
+
+        body.dark .nav-links a {
+            color: #94a3b8;
+        }
+
+        .nav-links a:hover {
+            color: #0047ff;
+        }
+
+        .nav-links a.active {
+            color: #0047ff;
+            font-weight: 700;
+        }
+
+        .dark-toggle {
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dark-toggle:hover {
+            background: #f1f5f9;
+        }
+
+        body.dark .dark-toggle:hover {
+            background: #1e293b;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 128px 24px 80px;
+        }
+
+        .content {
+            max-width: 672px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 32px;
+        }
+
+        body.dark .subtitle {
+            color: #94a3b8;
+        }
+
+        /* Form Card */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        body.dark .card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        label .optional {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        body.dark input,
+        body.dark textarea {
+            background: #0f172a;
+            border-color: #334155;
+            color: #ffffff;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0047ff;
+            box-shadow: 0 0 0 3px rgba(0, 71, 255, 0.1);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 120px;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Star Rating */
+        .stars {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            font-size: 40px;
+            margin: 12px 0;
+        }
+
+        .star {
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star:hover {
+            color: #ffcc00;
+        }
+
+        .star.active {
+            color: #ffcc00;
+        }
+
+        .rating-text {
+            text-align: center;
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            background: #0047ff;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #0039cc;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .loading .icon {
+            font-size: 48px;
+            color: #0047ff;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .loading p {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* Success Message */
+        .success {
+            text-align: center;
+        }
+
+        .success .icon {
+            font-size: 72px;
+            color: #0047ff;
+            margin-bottom: 16px;
+        }
+
+        .success h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .success p {
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        body.dark .success p {
+            color: #94a3b8;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: #0047ff;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 32px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #0039cc;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <div style="display: flex; align-items: center; gap: 32px;">
+                <a class="logo" href="index.html">
+                    <img src="assets/logo2.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2935/2935413.png'">
+                    <span>For Coffee</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="ulasan.html" class="active">Ulasan</a></li>
+                </ul>
+            </div>
+            <button class="dark-toggle" onclick="toggleDark()">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="content">
+            <h1>Berikan Ulasan Anda</h1>
+            <p class="subtitle">Kami sangat menghargai feedback Anda untuk terus meningkatkan layanan kami.</p>
+
+            <div id="form" class="card">
+                
+                <div class="form-group">
+                    <label>Nama Anda</label>
+                    <input type="text" id="name" placeholder="Masukkan nama...">
+                </div>
+
+                <div class="form-group">
+                    <label>Order        <span class="optional">(Opsional)</span></label>
+                    <input type="text" id="orderId" placeholder="ORD-1234" style="text-transform: uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="stars">
+                        <span class="star" onclick="setRating(5)">★</span>
+                        <span class="star" onclick="setRating(4)">★</span>
+                        <span class="star" onclick="setRating(3)">★</span>
+                        <span class="star" onclick="setRating(2)">★</span>
+                        <span class="star" onclick="setRating(1)">★</span>
+                    </div>
+                    <input type="hidden" id="rating" value="0">
+                    <p class="rating-text" id="ratingTxt">Pilih rating Anda</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Ulasan Anda</label>
+                    <textarea id="review" placeholder="Ceritakan pengalaman Anda..."></textarea>
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <span class="material-symbols-outlined icon">progress_activity</span>
+                    <p>Mengirim ulasan...</p>
+                </div>
+
+                <button class="btn" onclick="submit()" id="btn">Kirim Ulasan</button>
+            </div>
+
+            <div id="success" class="card hidden">
+                <div class="success">
+                    <span class="material-symbols-outlined icon">check_circle</span>
+                    <h3>Terima Kasih!</h3>
+                    <p>Ulasan Anda telah berhasil dikirim.</p>
+                    <button class="btn-secondary" onclick="reset()">Kirim Ulasan Lagi</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // URL Web App dari Google Apps Script
+        const URL = 'https://script.google.com/macros/s/AKfycbwY1gVYE5VbaYvWutzLSaaOCfi4yeKNDyIWcqiMiVXzACvNyKiWRdMM42KxKnis25jd/exec';
+        const stars = document.querySelectorAll('.star');
+        
+        function toggleDark() {
+            document.body.classList.toggle('dark');
+        }
+
+        function setRating(val) {
+            document.getElementById('rating').value = val;
+            const txt = ['', 'Sangat Buruk', 'Buruk', 'Cukup', 'Baik', 'Sangat Baik'];
+            document.getElementById('ratingTxt').innerText = txt[val] + ' (' + val + ' bintang)';
+            
+            stars.forEach((s, i) => {
+                if (i >= 5 - val) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+        }
+
+        function submit() {
+            const name = document.getElementById('name').value.trim();
+            const rating = document.getElementById('rating').value;
+            const review = document.getElementById('review').value.trim();
+            const orderId = document.getElementById('orderId').value.trim() || '-';
+            
+            if (!name) return alert("Isi nama Anda!");
+            if (rating == 0) return alert("Pilih rating!");
+            if (!review) return alert("Tulis ulasan Anda!");
+
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('btn').disabled = true;
+
+            const timestamp = new Date().toLocaleString('id-ID');
+            const params = new URLSearchParams({
+                timestamp: timestamp,
+                name: name,
+                orderId: orderId,
+                rating: rating,
+                review: review
+            });
+
+            console.log('Mengirim ke:', URL + '?' + params.toString());
+
+            fetch(URL + '?' + params.toString(), {
+                method: 'GET',
+                redirect: 'follow'
+            })
+            .then(response => response.text())
+            .then(data => {
+                console.log('Data:', data);
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('form').classList.add('hidden');
+                document.getElementById('success').classList.remove('hidden');
+                document.getElementById('btn').disabled = false;
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('form').classList.add('hidden');
+                document.getElementById('success').classList.remove('hidden');
+                document.getElementById('btn').disabled = false;
+            });
+        }
+
+        function reset() {
+            document.getElementById('name').value = '';
+            document.getElementById('orderId').value = '';
+            document.getElementById('review').value = '';
+            document.getElementById('rating').value = '0';
+            document.getElementById('ratingTxt').innerText = 'Pilih rating Anda';
+            stars.forEach(s => s.classList.remove('active'));
+            document.getElementById('form').classList.remove('hidden');
+            document.getElementById('success').classList.add('hidden');
+            document.getElementById('btn').disabled = false;
+        }
+    </script>
+</body>
+</html>

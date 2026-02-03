@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Daftar | For Coffee</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+<style>
+/* == ROOT == */
+:root{
+  --primary:#0047ff;
+  --accent:#ffcc00;
+  --bg-dark:#0f172a;
+  --text-dark:#0f172a;
+  --text-light:#ffffff;
+  --radius-xl:16px;
+  --radius-3xl:24px;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:"Plus Jakarta Sans", sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#f8fafc;
+  color:var(--text-dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+/* == BACKGROUND BLUR == */
+.bg-blur-1{
+  position:absolute;
+  top:-20%;
+  left:-10%;
+  width:500px;
+  height:500px;
+  background:rgba(0,71,255,.2);
+  border-radius:50%;
+  filter:blur(100px);
+  z-index:-1;
+}
+.bg-blur-2{
+  position:absolute;
+  top:40%;
+  right:-10%;
+  width:400px;
+  height:400px;
+  background:rgba(255,204,0,.2);
+  border-radius:50%;
+  filter:blur(100px);
+  z-index:-1;
+}
+
+/* == BACK BUTTON == */
+.back-btn{
+  position:absolute;
+  top:32px;
+  left:32px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-weight:700;
+  color:#64748b;
+  text-decoration:none;
+  transition:.3s;
+
+  z-index:10; /* ← TAMBAHKAN INI */
+}
+
+.back-btn:hover{ color:var(--primary); }
+
+/* == CARD == */
+.card{
+  background:#fff;
+  padding:32px;
+  width:100%;
+  max-width:420px;
+  border-radius:var(--radius-3xl);
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  border:1px solid #e5e7eb;
+  z-index:2;
+}
+
+/* == HEADER == */
+.header{text-align:center;margin-bottom:32px;}
+.header img{
+  width:64px;height:64px;border-radius:50%;
+  box-shadow:0 10px 20px rgba(0,0,0,.2);
+  margin-bottom:16px;
+}
+.header h1{margin:0;font-size:24px;font-weight:800;}
+.header p{margin-top:6px;font-size:14px;color:#64748b;}
+
+/* == FORM == */
+form{display:block;}
+.hidden{display:none;}
+.field{margin-bottom:16px;}
+label{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  font-weight:700;
+}
+input{
+  width:100%;
+  padding:14px 16px;
+  border-radius:var(--radius-xl);
+  border:1px solid #e5e7eb;
+  background:#f8fafc;
+  font-size:14px;
+  transition:.3s;
+}
+input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(0,71,255,.2);
+}
+
+/* == BUTTON == */
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:var(--radius-xl);
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.3s;
+}
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+  box-shadow:0 10px 20px rgba(0,71,255,.3);
+}
+.btn-primary:hover{background:#0036cc;}
+.btn-accent{
+  background:var(--accent);
+  color:#0f172a;
+  box-shadow:0 10px 20px rgba(255,204,0,.3);
+}
+.btn-accent:hover{background:#facc15;}
+button:active{transform:scale(.96);}
+
+/* == FOOTER TEXT == */
+.form-text{
+  text-align:center;
+  margin-top:24px;
+  font-size:14px;
+  color:#64748b;
+}
+.form-text a{
+  color:var(--primary);
+  font-weight:700;
+  text-decoration:none;
+}
+.form-text a:hover{text-decoration:underline;}
+</style>
+</head>
+
+<body>
+
+<div class="bg-blur-1"></div>
+<div class="bg-blur-2"></div>
+
+<a href="index.html" class="back-btn">
+  <span class="material-symbols-outlined">arrow_back</span> Kembali ke Home
+</a>
+
+<div class="card">
+  <div class="header">
+    <img src="logo2.png">
+    <h1 id="page-title">Selamat Datang!</h1>
+    <p id="page-subtitle">Silakan login untuk melanjutkan.</p>
+  </div>
+
+  <!-- LOGIN -->
+  <form id="login-form" onsubmit="event.preventDefault(); handleLogin();">
+    <div class="field">
+      <label>Username</label>
+      <input id="login-user" type="text" placeholder="Masukkan username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input id="login-pass" type="password" placeholder="••••••••">
+    </div>
+    <button class="btn-primary">Masuk Sekarang</button>
+    <p class="form-text">
+      Belum punya akun?
+      <a href="#" onclick="switchMode('register')">Daftar dulu</a>
+    </p>
+  </form>
+
+  <!-- REGISTER -->
+  <form id="register-form" class="hidden" onsubmit="event.preventDefault(); handleRegister();">
+    <div class="field">
+      <label>Buat Username Baru</label>
+      <input id="reg-user" type="text" placeholder="Kasir / Barista">
+    </div>
+    <div class="field">
+      <label>Buat Password</label>
+      <input id="reg-pass" type="password" placeholder="••••••••">
+    </div>
+    <button class="btn-accent">Daftar Akun</button>
+    <p class="form-text">
+      Sudah punya akun?
+      <a href="#" onclick="switchMode('login')">Login di sini</a>
+    </p>
+  </form>
+</div>
+
+<script>
+const API_URL="https://script.google.com/macros/s/AKfycbw2hTHu3sGgZF-UNoeAa-_hO0X3CCEpoCotpH7-wX5koE7jEf7uBvLXFTI1n2htzq97mQ/exec";
+
+function switchMode(mode){
+  loginForm.classList.toggle("hidden",mode==="register");
+  registerForm.classList.toggle("hidden",mode==="login");
+  pageTitle.innerText=mode==="register"?"Buat Akun Baru":"Selamat Datang!";
+  pageSubtitle.innerText=mode==="register"
+    ?"Bergabunglah dengan komunitas kopi kami."
+    :"Silakan login untuk melanjutkan.";
+}
+
+async function handleRegister(){
+  const u=regUser.value,p=regPass.value;
+  if(!u||!p)return alert("Data tidak boleh kosong");
+  const r=await fetch(API_URL,{method:"POST",body:JSON.stringify({action:"register",username:u,password:p})});
+  const j=await r.json();
+  if(j.status==="success"){alert("Registrasi berhasil");switchMode("login");}
+  else alert(j.message||"Gagal");
+}
+
+async function handleLogin(){
+  const r=await fetch(API_URL,{method:"POST",body:JSON.stringify({action:"login",username:loginUser.value,password:loginPass.value})});
+  const j=await r.json();
+  if(j.status==="success"){localStorage.setItem("currentUser",loginUser.value);location.href="index.html";}
+  else alert("Username atau password salah");
+}
+
+const loginForm=document.getElementById("login-form");
+const registerForm=document.getElementById("register-form");
+const pageTitle=document.getElementById("page-title");
+const pageSubtitle=document.getElementById("page-subtitle");
+const loginUser=document.getElementById("login-user");
+const loginPass=document.getElementById("login-pass");
+const regUser=document.getElementById("reg-user");
+const regPass=document.getElementById("reg-pass");
+</script>
+
+</body>
+</html>

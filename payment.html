@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembayaran | For Coffee</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  position: relative;
+  background: #000;
+}
+
+/* ===== BACKGROUND IMAGE ===== */
+.bg-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bg-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+}
+
+/* ===== MODAL ===== */
+.modal-wrapper {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem; /* p-6 */
+}
+
+.modal {
+  background-color: #fff;
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+  border-radius: 1.5rem; /* rounded-3xl */
+  padding: 1.5rem; /* p-6 */
+  box-shadow: 0 25px 50px rgba(0,0,0,0.2); /* shadow-2xl */
+}
+
+/* ===== TEXT ===== */
+h3 {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 800;  /* font-bold */
+  margin-bottom: 0.25rem; /* mb-1 */
+}
+
+p {
+  margin: 0;
+}
+
+.text-slate-500 {
+  color: #64748b; /* Tailwind slate-500 */
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 800;
+}
+
+.text-primary {
+  color: #0047ff;
+}
+
+/* ===== INPUT ===== */
+input, textarea {
+  width: 100%;
+  padding: 0.75rem; /* p-3 */
+  border-radius: 1rem; /* rounded-xl */
+  border: 1px solid #e2e8f0; /* slate-200 */
+  background-color: #f8fafc; /* slate-50 */
+  outline: none;
+  font-size: 0.875rem;
+  box-sizing: border-box;
+}
+
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px #0047ff; /* focus:ring-2 focus:ring-primary */
+}
+
+/* ===== LABEL ===== */
+label {
+  display: block;
+  margin-bottom: 0.5rem; /* mb-2 */
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 600; /* font-semibold */
+}
+
+/* ===== GRID ===== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem; /* gap-4 */
+  margin-bottom: 1.5rem; /* mb-6 */
+}
+
+/* ===== BUTTONS & OPTIONS ===== */
+.option {
+  cursor: pointer;
+  border: 2px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.option:hover {
+  background-color: #f8fafc;
+}
+
+.option.selected {
+  border-color: #0047ff;
+}
+
+button {
+  width: 100%;
+  padding: 0.75rem 0; /* py-3 */
+  background-color: #0047ff;
+  color: white;
+  font-weight: 800;
+  border-radius: 1rem;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #0033cc;
+}
+
+/* ===== QRIS BOX ===== */
+#qrisBox {
+  display: none;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  background-color: #f8fafc;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+#qrisBox img {
+  width: 10rem; /* w-40 */
+  height: 10rem; /* h-40 */
+  display: block;
+  margin: 0 auto;
+  background-color: white;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  object-fit: cover;
+}
+
+#addressBox {
+  display: none;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== TOTAL ===== */
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Background Image -->
+<div class="bg-container">
+  <img src="BACKGROUND.jpeg">
+  <div class="bg-overlay"></div>
+</div>
+
+<!-- Modal Pembayaran -->
+<div class="modal-wrapper">
+  <div class="modal">
+    <h3>Pembayaran</h3>
+    <p class="text-slate-500 text-sm mb-6">Pilih metode pembayaran</p>
+
+    <div class="mb-5">
+      <label>Nama Pemesan</label>
+      <input type="text" id="customer-name" placeholder="Masukkan nama Anda">
+    </div>
+
+    <label>Metode</label>
+    <div class="grid-2">
+      <div id="opt-qris" class="option" onclick="selectMethod('qris')">QRIS</div>
+      <div id="opt-tunai" class="option" onclick="selectMethod('tunai')">Tunai / COD</div>
+    </div>
+
+    <div id="qrisBox">
+      <p class="text-xs text-slate-500 mb-2">Scan QRIS di bawah ini:</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/QR_code_for_mobile_English_Wikipedia.svg/1200px-QR_code_for_mobile_English_Wikipedia.svg.png">
+      <p class="text-xs text-primary font-bold mt-2">
+        Menunggu konfirmasi pembayaran...
+      </p>
+    </div>
+
+    <div id="addressBox">
+      <label>Alamat Lengkap</label>
+      <textarea id="address" placeholder="Isi alamat lengkap"></textarea>
+    </div>
+
+    <div class="flex-between">
+      <span>Total</span>
+      <span id="totalHarga" class="font-bold text-primary">Rp 0</span>
+    </div>
+
+    <button onclick="submitOrder()">Kirim Pesanan</button>
+  </div>
+</div>
+
+<script>
+let selectedMethod = "";
+let cart = JSON.parse(localStorage.getItem("cartData")) || [];
+
+let total = cart.reduce((a,b)=> a + (b.price*b.qty), 0) * 1.1;
+document.getElementById("totalHarga").innerText =
+"Rp " + total.toLocaleString("id-ID");
+
+function selectMethod(method){
+  selectedMethod = method;
+
+  document.getElementById("opt-qris").classList.remove("selected");
+  document.getElementById("opt-tunai").classList.remove("selected");
+
+  document.getElementById("qrisBox").style.display = "none";
+  document.getElementById("addressBox").style.display = "none";
+
+  if(method === "qris"){
+    document.getElementById("opt-qris").classList.add("selected");
+    document.getElementById("qrisBox").style.display = "block";
+  }
+  else{
+    document.getElementById("opt-tunai").classList.add("selected");
+    document.getElementById("addressBox").style.display = "block";
+  }
+}
+
+function submitOrder(){
+  const name = document.getElementById("customer-name").value;
+  const address = document.getElementById("address").value;
+
+  if(!name) return alert("Isi nama!");
+  if(!selectedMethod) return alert("Pilih metode!");
+  if(selectedMethod === "tunai" && !address)
+    return alert("Isi alamat!");
+
+  const orderId = "ORD-" + Math.floor(Math.random()*10000);
+
+  const orderData = {
+    orderId: orderId,
+    name: name,
+    method: selectedMethod,
+    address: selectedMethod === "tunai" ? address : "-",
+    total: total
+  };
+
+  fetch("https://script.google.com/macros/s/AKfycbx45uCMrVjhDSHV8gSMQOlLltCkBINPZRWHBMe7fqWDzuG4Fo8onwYCSM3ESGC8XO670Q/exec", {
+    method: "POST",
+    body: JSON.stringify(orderData)
+  })
+  .then(response => response.json())
+  .then(data => {
+    alert("Pesanan berhasil!\nID: " + orderId);
+
+    localStorage.removeItem("cartData");
+    localStorage.setItem("lastOrderId", orderId);
+
+    window.location.href = "ulasan.html";
+  })
+  .catch(error => {
+    alert("Gagal mengirim data ke server!");
+    console.error(error);
+  });
+}
+</script>
+
+</body>
+</html>

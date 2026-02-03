@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Menu | For Coffee</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #0047ff;
+            --accent: #ffcc00;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --nav-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        html.dark {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --nav-bg: rgba(15, 23, 42, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: background-color 0.3s;
+            line-height: 1.5;
+        }
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        nav {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .logo img { width: 2.8rem; height: 2.8rem; border-radius: 50%; object-fit: cover; }
+        .nav-links { display: flex; gap: 1.2rem; margin-left: 0.5rem;}
+        .nav-links a { text-decoration: none; font-size: 1.05rem; font-weight: 500; color: var(--text-muted); }
+        .nav-links a.active { color: var(--primary); font-weight: 700; }
+        .nav-right {margin-left: auto;}
+
+        .btn-login {
+            padding: 0.7rem 2rem;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-login:hover { background: var(--primary); color: white; }
+
+        /* Main Content */
+        main {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 7rem 2rem 3rem;
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .content-area { flex: 1; min-width: 300px; }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .search-container { position: relative; width: 100%; max-width: 320px; }
+        .search-container input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            outline: none;
+        }
+        .search-container span {
+            position: absolute;
+            left: 1rem; top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* Grid & Cards */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 1.5rem;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+        .card-body { padding: 1.5rem; }
+        .card-price { color: var(--primary); font-weight: 800; font-size: 1.1rem; }
+
+        .btn-add {
+            width: 100%;
+            margin-top: 1.25rem;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            border: none;
+            background: rgba(0, 71, 255, 0.05);
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover { background: var(--primary); color: white; }
+        /* Cart Sidebar */
+        aside { width: 24rem; }
+
+        .cart-sticky {
+            position: sticky;
+            top: 7rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 2rem;
+            padding: 2rem;
+            height: calc(100vh - 10rem);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-items { flex: 1; overflow-y: auto; padding: 1rem 0; }
+
+        .btn-pay {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            border-radius: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-pay:hover { opacity: 0.9; transform: scale(0.98); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+        @media (max-width: 640px) {
+            nav {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 0.5rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-right {
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+                margin-top: 0.5rem;
+            }
+
+            .btn-login {
+                padding: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+            aside { width: 100%; }
+            .cart-sticky { position: relative; top: 0; height: auto; }
+        }
+
+        @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="index.html">
+                <img src="assets/logo2.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2935/2935413.png'">
+                <span>For Coffee</span>
+            </a>
+
+            <!-- PINDAH KE KIRI SETELAH LOGO -->
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html" class="active">Menu</a>
+                <a href="ulasan.html">Ulasan</a>
+            </div>
+
+            <!-- KANAN ATAS -->
+            <div class="nav-right">
+                <button onclick="document.documentElement.classList.toggle('dark')"
+                    style="background:none; border:none; cursor:pointer; color:var(--text-muted)">
+                    <span class="material-symbols-outlined">dark_mode</span>
+                </button>
+                <a class="btn-login" href="login.html" id="login-nav-btn">Login/Daftar</a>
+            </div>
+        </nav>
+
+    </header>
+
+    <main>
+        <div class="content-area">
+            <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 2rem;">Menu Kami</h1>
+            
+            <div class="controls">
+                <div class="filter-group" style="display: flex; gap: 0.75rem;">
+                    <button onclick="filterProducts('all', this)" class="filter-btn active">All</button>
+                    <button onclick="filterProducts('coffee', this)" class="filter-btn">Coffee</button>
+                    <button onclick="filterProducts('non-coffee', this)" class="filter-btn">Non-Coffee</button>
+                    <button onclick="filterProducts('snacks', this)" class="filter-btn">Snacks</button>
+                </div>
+                <div class="search-container">
+                    <span class="material-symbols-outlined">search</span>
+                    <input id="search-input" onkeyup="searchProducts()" placeholder="Cari menu favoritmu..." type="text">
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid"></div>
+        </div>
+
+        <aside>
+            <div class="cart-sticky">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+                    <h2 style="font-weight:800; display:flex; gap:0.5rem; align-items: center;">
+                        <span class="material-symbols-outlined" style="color:var(--primary)">shopping_basket</span>
+                        Keranjang
+                    </h2>
+                    <span id="cart-count" style="background:rgba(0,71,255,0.1); color:var(--primary); padding:4px 12px; border-radius:999px; font-size:0.75rem; font-weight:700">0 Items</span>
+                </div>
+
+                <div id="cart-items" class="cart-items"></div>
+
+                <div style="border-top:1px solid var(--border-color); padding-top:1.5rem">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-weight: 500;">
+                        <span>Subtotal</span>
+                        <span id="subtotal">Rp 0</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem; font-size:1.3rem; font-weight:800">
+                        <span>Total</span>
+                        <span id="total" style="color:var(--primary)">Rp 0</span>
+                    </div>
+                    <button onclick="goToPayment()" class="btn-pay">Bayar Sekarang</button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        const products = [
+            { id:1, name:"Cafe Latte", price:28000, category:"coffee", img:"https://i.pinimg.com/736x/8f/b1/d5/8fb1d5410a11056dad5b9e39631bc8f7.jpg"},
+            { id:2, name:"Matcha Latte", price:32000, category:"non-coffee", img:"https://i.pinimg.com/736x/da/c6/58/dac658ab43a30553297c748da1d7ace5.jpg"},
+            { id:3, name:"Croissant", price:22000, category:"snacks", img:"assets/croisant.jpeg"},
+            { id:4, name:"Iced Americano", price:24000, category:"coffee", img:"https://i.pinimg.com/1200x/cb/48/db/cb48db04009801523739569e0f33cfc3.jpg"},
+            { id:5, name:"Cappuccino", price:30000, category:"coffee", img:"assets/Cappuccino.jpeg"},
+            { id:6, name:"Red Velvet Cake", price:25000, category:"snacks", img:"assets/red velvet.jpeg"},
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cartData')) || [];
+        const currentUser = localStorage.getItem("currentUser");
+
+        if(!currentUser) { 
+            alert("Silakan login!"); 
+            window.location.href = "login.html"; 
+        }
+
+        function renderProducts(items) {
+            document.getElementById('product-grid').innerHTML = items.map(p => `
+                <div class="card">
+                    <img src="${p.img}" class="card-img" onerror="this.src='https://placehold.co/400'">
+                    <div class="card-body">
+                        <h3 style="margin-bottom: 0.5rem; font-weight: 700;">${p.name}</h3>
+                        <div class="card-price">Rp ${(p.price/1000)}k</div>
+                        <button onclick="addToCart(${p.id})" class="btn-add">+ Tambah</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function filterProducts(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts(cat === 'all' ? products : products.filter(p => p.category === cat));
+        }
+
+        function searchProducts() {
+            const q = document.getElementById('search-input').value.toLowerCase();
+            renderProducts(products.filter(p => p.name.toLowerCase().includes(q)));
+        }
+
+        function addToCart(id) {
+            const ex = cart.find(p => p.id === id);
+            ex ? ex.qty++ : cart.push({...products.find(p => p.id === id), qty: 1});
+            updateCart();
+        }
+
+        function updateCart() {
+        const container = document.getElementById('cart-items');
+        if(cart.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:var(--text-muted); margin-top:3rem; font-style: italic;">Keranjang kosong</p>';
+        } else {
+            container.innerHTML = cart.map(i => `
+                <div style="display:flex; justify-content:space-between; align-items: center; margin-bottom:1.25rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 0.75rem;">
+                    <div>
+                        <div style="font-weight:700;">${i.name}</div>
+                        <div style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">
+                            Rp ${i.price.toLocaleString('id-ID')}
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.75rem">
+                        <button onclick="changeQty(${i.id},-1)">-</button>
+                        <span style="font-weight:700;">${i.qty}</span>
+                        <button onclick="changeQty(${i.id},1)" style="background:var(--primary); color:white;">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        updateSummary();
+        }
+
+        function changeQty(id, d) {
+            const i = cart.find(x => x.id === id);
+            if(i) i.qty += d;
+            if(i.qty <= 0) cart = cart.filter(x => x.id !== id);
+            updateCart();
+        }
+
+        async function goToPayment() {
+            if (cart.length === 0) return alert("Keranjang kosong!");
+
+            // SIMPAN CART KE LOCALSTORAGE
+            localStorage.setItem("cartData", JSON.stringify(cart));
+
+            const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby0fBhkqJ3w-qDZKEE53-U09jJvrm3vLjdIUMhrpmsYErTUnGOnuef0Xv-AOHrX-jeG/exec";
+            const sub = cart.reduce((a, c) => a + c.price * c.qty, 0);
+            const tax = Math.round(sub * 0.1);
+
+            try {
+                const btn = document.querySelector('.btn-pay');
+                btn.textContent = "Memproses...";
+                btn.disabled = true;
+
+                await fetch(SCRIPT_URL, { 
+                    method: 'POST', 
+                    mode: 'no-cors', 
+                    body: JSON.stringify({ 
+                        user: currentUser, 
+                        cart: cart, 
+                        subtotal: sub, 
+                        tax: tax, 
+                        total: sub + tax 
+                    }) 
+                });
+
+                alert("Pesanan berhasil masuk ke database!");
+                window.location.href = "payment.html";
+            } catch (e) {
+                alert("Gagal menyimpan ke database.");
+                btn.textContent = "Bayar Sekarang";
+                btn.disabled = false;
+            }
+        }
+
+        renderProducts(products);
+        updateCart();
+
+        const loginBtn = document.getElementById("login-nav-btn");
+        const currentUserNav = localStorage.getItem("currentUser");
+
+        if (currentUserNav) {
+            loginBtn.textContent = "Halo, " + currentUserNav;
+            loginBtn.href = "#";
+            loginBtn.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.removeItem("currentUser");
+                    window.location.href = "login.html";
+                }
+            };
+        }
+
+        function updateSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const total = subtotal; // belum pakai pajak
+
+            document.getElementById('subtotal').textContent =
+                "Rp " + subtotal.toLocaleString('id-ID');
+
+            document.getElementById('total').textContent =
+                "Rp " + total.toLocaleString('id-ID');
+
+            document.getElementById('cart-count').textContent =
+                cart.reduce((a, b) => a + b.qty, 0) + " Items";
+        }
+
+    </script>
+</body>
+</html>

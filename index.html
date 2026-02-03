@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Coffee - Nikmati Kopi Terbaik</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+<style>
+
+/*  RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #0f172a;
+  transition: .3s;
+}
+
+html.dark body {
+  background: #0f172a;
+  color: #fff;
+}
+
+
+/* VARIABLE */
+:root {
+  --primary: #0047ff;
+  --accent: #ffcc00;
+}
+
+
+
+.container {
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 100;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,.4);
+}
+
+.nav-links {
+  display: none;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+.nav-links a {
+  color: rgba(255,255,255,.9);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+
+/*  BUTTON */
+.btn-dark {
+  background: rgba(255,255,255,.1);
+  border: none;
+  color: #fff;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.btn-dark:hover {
+  background: rgba(255,255,255,.2);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #0f172a;
+  padding: 8px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.btn-accent:hover {
+  background: #facc15;
+}
+
+
+/* HERO */
+.hero {
+  background: var(--primary);
+  padding: 150px 0 120px;
+  border-bottom-left-radius: 4rem;
+  border-bottom-right-radius: 4rem;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 48px;
+}
+
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: 3.75rem;
+  }
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  color: #bfdbfe;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.hero-img {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hero-img {
+    display: block;
+  }
+}
+
+.hero-img img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2.5rem;
+  border: 8px solid rgba(255,255,255,.1);
+  box-shadow: 0 25px 50px rgba(0,0,0,.4);
+  transform: rotate(3deg);
+  transition: .5s;
+}
+
+.hero-img img:hover {
+  transform: rotate(0);
+}
+
+
+/* SECTION */
+.section {
+  padding: 80px 0;
+}
+
+.cards {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background: #f8fafc;
+  padding: 32px;
+  border-radius: 24px;
+  text-align: center;
+  transition: .3s;
+}
+
+html.dark .card {
+  background: #1e293b;
+}
+
+.card:hover {
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+}
+
+.card p {
+  color: #64748b;
+}
+
+html.dark .card p {
+  color: #94a3b8;
+}
+
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 32px;
+  font-size: 14px;
+  color: #94a3b8;
+  border-top: 1px solid #e2e8f0;
+}
+
+html.dark footer {
+  border-color: #1e293b;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo">
+        <img src="logo2.png" alt="logo">
+        For Coffee
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="tracking.html">Ulasan</a>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:16px;align-items:center">
+      <button class="btn-dark" onclick="document.documentElement.classList.toggle('dark')">
+        <span class="material-symbols-outlined">dark_mode</span>
+      </button>
+      <a href="login.html" class="btn-accent">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Nikmati Kopi Terbaik <span>Setiap Hari</span></h1>
+      <p>Biji kopi pilihan yang diroasting dengan hati-hati untuk menemani produktivitasmu.</p>
+      <a href="menu.html" class="btn-accent">Mulai Pesan Sekarang</a>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80">
+    </div>
+  </div>
+</header>
+
+<!-- INFO -->
+<section class="section">
+  <div class="container cards">
+    <div class="card">
+      <span class="material-symbols-outlined">location_on</span>
+      <h3>Lokasi</h3>
+      <p>Jl. Gandasoli Ragawacana, Kuningan</p>
+    </div>
+
+    <div class="card">
+      <span class="material-symbols-outlined">schedule</span>
+      <h3>Jam Buka</h3>
+      <p>09.00 - 22.00</p>
+    </div>
+
+    <div class="card">
+      <span class="material-symbols-outlined">call</span>
+      <h3>WhatsApp</h3>
+      <p>0814-6114-3708</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 For Coffee. All Rights Reserved.</footer>
+
+<!--  JS LOGIN  -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const currentUser = localStorage.getItem("currentUser");
+  const loginBtn = document.querySelector(".btn-accent");
+
+  if (currentUser && loginBtn) {
+    loginBtn.innerHTML = `Hi, ${currentUser}`;
+    loginBtn.href = "#";
+    loginBtn.style.background = "#ef4444";
+    loginBtn.style.color = "#fff";
+
+    loginBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (confirm("Yakin ingin keluar?")) {
+        localStorage.removeItem("currentUser");
+        window.location.href = "index.html";
+      }
+    });
+  }
+});
+</script>
+
+<!--  JS GOOGLE SCRIPT  -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  setTimeout(() => {
+    const hati = prompt("☕ Lagi ngerasa apa hari ini?");
+    if (!hati) return;
+
+    fetch("https://script.google.com/macros/s/AKfycbxf5MfCfrwQcPGMKEiftQ1xylLkg98f05r_GWCzAGtHqOjuNnHIY8qkoWgZQO8igqgn7w/exec", {
+      method: "POST",
+      body: JSON.stringify({ hati })
+    })
+    .then(res => res.text())
+    .then(data => console.log("RESPON:", data))
+    .catch(err => console.error("ERROR:", err));
+  }, 1000);
+});
+</script>
+
+</body>
+</html>
